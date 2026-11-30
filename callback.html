@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign-in code · Excellent Muslim Publisher</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #code { font: 15px/1.4 ui-monospace, Consolas, monospace; background: #fff; border: 1px solid #d9d3c3; border-radius: 8px; padding: 14px; word-break: break-all; }
+  button { margin-top: 12px; font: inherit; padding: 8px 18px; border-radius: 8px; border: 0; background: #14532d; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TikTok sign-in</h1>
+  <div id="ok" hidden>
+    <p>Copy this command and run it in Claude Code within 5 minutes. The code works once.</p>
+    <div id="code"></div>
+    <button id="copy">Copy</button>
+  </div>
+  <p id="err" hidden></p>
+  <nav><a href="index.html">Home</a></nav>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code");
+  if (code) {
+    const cmd = '! .venv/Scripts/python tiktok_post.py token "' + code + '" ' + (q.get("state") || "");
+    document.getElementById("code").textContent = cmd;
+    document.getElementById("ok").hidden = false;
+    document.getElementById("copy").onclick = () => navigator.clipboard.writeText(cmd).then(() => {
+      document.getElementById("copy").textContent = "Copied";
+    });
+  } else {
+    const e = document.getElementById("err");
+    e.textContent = "No code received. " + (q.get("error_description") || q.get("error") || "");
+    e.hidden = false;
+  }
+</script>
+</body>
+</html>
